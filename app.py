@@ -12,13 +12,8 @@ import matplotlib.pyplot as plt
 # =====================================================
 
 APP_DIR = Path(__file__).resolve().parent
-PROJECT_DIR = APP_DIR
-DATA_PATH = PROJECT_DIR / "breast_cancer_cleaned.csv"
 
-DATA_PATH = (
-    PROJECT_DIR / "Data" / "Cleaned" / "breast_cancer_cleaned.csv"
-)
-
+DATA_PATH = APP_DIR / "breast_cancer_cleaned.csv"
 MODEL_PATH = APP_DIR / "breast_cancer_model.joblib"
 FEATURES_PATH = APP_DIR / "breast_cancer_features.joblib"
 
@@ -81,13 +76,29 @@ page = st.sidebar.radio(
 
 try:
 
+    # Check required files
+    required_files = [
+        DATA_PATH,
+        MODEL_PATH,
+        FEATURES_PATH
+    ]
+
+    for file_path in required_files:
+        if not file_path.is_file():
+            raise FileNotFoundError(
+                f"Required project file not found: {file_path.name}"
+            )
+
+    # Load files
     df = load_data()
     model = load_model()
     features = load_features()
 
     # Validate target column
     if "diagnosis" not in df.columns:
-        raise ValueError("The diagnosis column is missing.")
+        raise ValueError(
+            "The diagnosis column is missing."
+        )
 
     # Validate required features
     missing_features = [
@@ -108,23 +119,35 @@ try:
 
     # Validate diagnosis labels
     if not set(df["diagnosis"].unique()).issubset({0, 1}):
-        raise ValueError("Unexpected diagnosis labels found.")
+        raise ValueError(
+            "Unexpected diagnosis labels found."
+        )
 
     # Validate numeric feature columns
     if not all(
         pd.api.types.is_numeric_dtype(df[feature])
         for feature in features
     ):
-        raise ValueError("Some model features are not numeric.")
+        raise ValueError(
+            "Some model features are not numeric."
+        )
 
     # Validate missing values
     if df[features].isnull().any().any():
-        raise ValueError("Missing values found in model features.")
+        raise ValueError(
+            "Missing values found in model features."
+        )
 
     # Validate model feature count
     if model.n_features_in_ != len(features):
         raise ValueError(
             "The saved model and feature list are incompatible."
+        )
+
+    # Validate model classes
+    if set(model.classes_) != {0, 1}:
+        raise ValueError(
+            "The model must support classes 0 and 1."
         )
 
 
