@@ -13,6 +13,7 @@ import matplotlib.pyplot as plt
 
 APP_DIR = Path(__file__).resolve().parent
 PROJECT_DIR = APP_DIR
+DATA_PATH = PROJECT_DIR / "breast_cancer_cleaned.csv"
 
 DATA_PATH = (
     PROJECT_DIR / "Data" / "Cleaned" / "breast_cancer_cleaned.csv"
