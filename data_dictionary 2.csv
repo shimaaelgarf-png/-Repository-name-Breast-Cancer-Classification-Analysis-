@@ -1,0 +1,34 @@
+field_name_or_pattern,role,data_type,summary_suffix_or_values,description
+diagnosis,Target,Categorical / integer,0 = Benign; 1 = Malignant,"In the cleaned dataset, the outcome is encoded as 0 = Benign and 1 = Malignant. The original dataset uses B and M labels."
+radius_mean,Predictor,Continuous numeric,Mean value,Mean of distances from the centre to points on the nuclear perimeter.
+radius_se,Predictor,Continuous numeric,Standard error,Mean of distances from the centre to points on the nuclear perimeter.
+radius_worst,Predictor,Continuous numeric,Mean of the three largest values for that feature,Mean of distances from the centre to points on the nuclear perimeter.
+texture_mean,Predictor,Continuous numeric,Mean value,Standard deviation of grey-scale values in the nuclear image.
+texture_se,Predictor,Continuous numeric,Standard error,Standard deviation of grey-scale values in the nuclear image.
+texture_worst,Predictor,Continuous numeric,Mean of the three largest values for that feature,Standard deviation of grey-scale values in the nuclear image.
+perimeter_mean,Predictor,Continuous numeric,Mean value,Length of the nuclear boundary.
+perimeter_se,Predictor,Continuous numeric,Standard error,Length of the nuclear boundary.
+perimeter_worst,Predictor,Continuous numeric,Mean of the three largest values for that feature,Length of the nuclear boundary.
+area_mean,Predictor,Continuous numeric,Mean value,Area enclosed by the nuclear boundary.
+area_se,Predictor,Continuous numeric,Standard error,Area enclosed by the nuclear boundary.
+area_worst,Predictor,Continuous numeric,Mean of the three largest values for that feature,Area enclosed by the nuclear boundary.
+smoothness_mean,Predictor,Continuous numeric,Mean value,Local variation in radius lengths.
+smoothness_se,Predictor,Continuous numeric,Standard error,Local variation in radius lengths.
+smoothness_worst,Predictor,Continuous numeric,Mean of the three largest values for that feature,Local variation in radius lengths.
+compactness_mean,Predictor,Continuous numeric,Mean value,"Perimeter-squared divided by area, minus 1."
+compactness_se,Predictor,Continuous numeric,Standard error,"Perimeter-squared divided by area, minus 1."
+compactness_worst,Predictor,Continuous numeric,Mean of the three largest values for that feature,"Perimeter-squared divided by area, minus 1."
+concavity_mean,Predictor,Continuous numeric,Mean value,Severity of concave portions of the nuclear contour.
+concavity_se,Predictor,Continuous numeric,Standard error,Severity of concave portions of the nuclear contour.
+concavity_worst,Predictor,Continuous numeric,Mean of the three largest values for that feature,Severity of concave portions of the nuclear contour.
+concave points_mean,Predictor,Continuous numeric,Mean value,Number/extent of concave portions of the nuclear contour.
+concave points_se,Predictor,Continuous numeric,Standard error,Number/extent of concave portions of the nuclear contour.
+concave points_worst,Predictor,Continuous numeric,Mean of the three largest values for that feature,Number/extent of concave portions of the nuclear contour.
+symmetry_mean,Predictor,Continuous numeric,Mean value,Symmetry of the cell nucleus.
+symmetry_se,Predictor,Continuous numeric,Standard error,Symmetry of the cell nucleus.
+symmetry_worst,Predictor,Continuous numeric,Mean of the three largest values for that feature,Symmetry of the cell nucleus.
+fractal_dimension_mean,Predictor,Continuous numeric,Mean value,Coastline-approximation measure of contour complexity.
+fractal_dimension_se,Predictor,Continuous numeric,Standard error,Coastline-approximation measure of contour complexity.
+fractal_dimension_worst,Predictor,Continuous numeric,Mean of the three largest values for that feature,Coastline-approximation measure of contour complexity.
+id,Identifier (raw only),Identifier / integer,Not used as a model feature,Record identifier; removed before analysis to avoid treating an identifier as a predictor.
+Unnamed: 32,Export artefact (raw only),Empty / missing,Removed during cleaning,Blank extra column present in the supplied CSV export; removed without dropping records.

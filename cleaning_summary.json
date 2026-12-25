@@ -1,0 +1,16 @@
+{
+    "original_rows": 569,
+    "original_columns": 33,
+    "cleaned_rows": 569,
+    "cleaned_columns": 31,
+    "removed_columns": [
+        "id",
+        "Unnamed: 32"
+    ],
+    "duplicate_rows_removed": 0,
+    "missing_values_remaining": 0,
+    "target_mapping": {
+        "B": 0,
+        "M": 1
+    }
+}
